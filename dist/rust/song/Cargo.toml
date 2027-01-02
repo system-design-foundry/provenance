@@ -1,0 +1,13 @@
+[package]
+name = "sdf-provenance-song"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "sdf-provenance-song native library"
+repository = "https://github.com/system-design-foundry/provenance"
+
+[lib]
+name = "provenance"
+
+[dependencies]
+chirp_retained_bytes = { package = "sdf-provenance-runtime-song", version = "=0.1.0" }

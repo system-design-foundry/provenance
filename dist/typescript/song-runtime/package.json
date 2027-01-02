@@ -1,0 +1,19 @@
+{
+  "dependencies": {},
+  "files": [
+    "dist"
+  ],
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
+  "name": "@sdf/provenance-runtime-song",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "directory": "dist/typescript/song-runtime",
+    "type": "git",
+    "url": "git+https://github.com/system-design-foundry/provenance.git"
+  },
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}
