@@ -63,7 +63,7 @@ def stage_rust(source, destination, package, producer, version):
     if producer == "song":
         aliases = {"provenance_runtime": "chirp_retained_bytes", "provenance": "provenance"}
         declared = set(re.findall(
-            r"(?m)^extern crate (\w+);", (source / "src/lib.rs").read_text()
+            r"(?m)^extern crate (?:r#)?(\w+);", (source / "src/lib.rs").read_text()
         ))
         expected = {aliases[dep] for dep in required}
     else:
@@ -202,6 +202,12 @@ def stage(args, output):
             destination = output / repo(package) / "dist" / target / folder(package, args.producer)
             destination.mkdir(parents=True)
             files = SOURCE_FILES[target]
+            if target == "rust" and args.producer == "song":
+                files += tuple(
+                    path.relative_to(source)
+                    for path in sorted((source / "src").rglob("*.rs"))
+                    if path.is_file() and path != source / "src/lib.rs"
+                )
             if target == "go":
                 if args.producer == "song" and package != "provenance_runtime":
                     files = ("implementation.go", "public.go")

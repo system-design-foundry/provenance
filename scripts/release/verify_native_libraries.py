@@ -35,7 +35,7 @@ def write_probe(destination, filename, replacements=None):
     (destination / filename).write_text(source, encoding="utf-8")
 
 
-def rust_verify(work, packages, labels, version):
+def rust_verify(work, packages, labels, version, *, producer):
     registry = work / "registry"
     index = registry / "index"
     index.mkdir(parents=True)
@@ -68,7 +68,15 @@ def rust_verify(work, packages, labels, version):
     consumer = work / "consumer"
     source = consumer / "src"
     source.mkdir(parents=True)
-    write_probe(source, "main.rs")
+    constructors = "make_diagnostic, make_diagnostic_set, make_message, make_source_snapshot"
+    bytes_from_vec = "std::convert::identity"
+    if producer == "song":
+        constructors = (
+            "make_Diagnostic as make_diagnostic, make_DiagnosticSet as make_diagnostic_set, "
+            "make_Message as make_message, make_SourceSnapshot as make_source_snapshot"
+        )
+        bytes_from_vec = "provenance::RetainedBytes::from_vec"
+    write_probe(source, "main.rs", {"constructors": constructors, "bytes_from_vec": bytes_from_vec})
     (consumer / "Cargo.toml").write_text(
         '[package]\nname = "native-probe"\nversion = "0.0.0"\nedition = "2021"\n'
         '[dependencies]\n' + "".join(
@@ -190,8 +198,10 @@ def main():
             labels = {package: names(package, producer)[target] for package in packages}
             if target == "typescript":
                 npm_verify(target_work, packages, labels, version, args.tsc.resolve())
+            elif target == "rust":
+                rust_verify(target_work, packages, labels, version, producer=producer)
             else:
-                implementations = {"rust": rust_verify, "csharp": dotnet_verify, "go": go_verify}
+                implementations = {"csharp": dotnet_verify, "go": go_verify}
                 implementations[target](target_work, packages, labels, version)
         if args.artifacts:
             args.artifacts.mkdir(parents=True)
