@@ -1,0 +1,7 @@
+/target/
+
+# Working tracking material is preserved separately; keep product docs/fixtures in Git.
+/docs/STATUS.md
+/.work/
+__pycache__/
+/.toolchains/

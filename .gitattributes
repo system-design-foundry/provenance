@@ -1,0 +1,3 @@
+# Generated native libraries and metadata are reproducible build outputs.
+/generated/** linguist-generated=true
+/dist/** linguist-generated=true whitespace=-blank-at-eof

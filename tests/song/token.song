@@ -1,0 +1,33 @@
+// Instantiate the open source generics so they execute in the native test product.
+public fn Bool token_round_trip(Location first, Location second) {
+    UInt64 number = 42;
+    Sequence<Location> locations = [clone first, clone second, clone first];
+    Token<UInt64> original = make_token(move number, move locations);
+    String decoded = "decoded";
+    Token<String> derived = derive_token(clone original, move decoded);
+    Bool value = true;
+    Sequence<Location> empty = [];
+    Token<Bool> synthetic = make_token(move value, move empty);
+    return original.value == 42UL && derived.value == "decoded" &&
+           derived.origins.Length == 3 &&
+           derived.origins[0].source == first.source &&
+           derived.origins[1].source == second.source &&
+           derived.origins[2].source == first.source &&
+           derived.origins[0].start == first.start &&
+           derived.origins[1].start == second.start &&
+           derived.origins[2].start == first.start &&
+           synthetic.value && synthetic.origins.Length == 0;
+}
+
+public fn Relation unchecked_relation(String role, ElementRef @parent) {
+    return new Relation() { role = clone role; @parent = clone @parent; };
+}
+
+public fn Entry unchecked_entry(ElementRef element, String kind, Sequence<Relation> relations) {
+    return new Entry() {
+        element = clone element;
+        kind = clone kind;
+        locations = [];
+        relations = clone relations;
+    };
+}

@@ -1,0 +1,22 @@
+{
+  "files": [
+    "GENERATED.sdf.json",
+    "artifact.sdf-language.json",
+    "artifact.sdf-native.json",
+    "go.mod",
+    "library.go",
+    "source-map.sdf.json"
+  ],
+  "format": "sdf.generated-files@1",
+  "generated": true,
+  "notice": {
+    "builder_revision": "7069cc32b3bbd246d4cae5e34eb5df4ce04a6279",
+    "producer": "Provenance",
+    "producer_revision": "b7691594ec5704e16731cc66dc0e5c37c2968180",
+    "regenerate": "python3 scripts/generate.py"
+  },
+  "runtime_files": [
+    "go.mod",
+    "library.go"
+  ]
+}

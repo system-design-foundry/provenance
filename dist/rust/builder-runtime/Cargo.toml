@@ -1,0 +1,12 @@
+[package]
+name = "sdf-provenance-runtime"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "sdf-provenance-runtime native library"
+repository = "https://github.com/system-design-foundry/provenance"
+
+[lib]
+name = "provenance_runtime"
+
+[dependencies]

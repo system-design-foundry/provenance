@@ -1,0 +1,125 @@
+// Byte ranges are half-open. Text coordinates count Unicode scalars from one.
+public record Position behavior structural {
+    public UInt64 offset;
+    public UInt64 line;
+    public UInt64 column;
+}
+
+public record TextRange behavior structural {
+    public Position start;
+    public Position end;
+}
+
+public record Location behavior structural {
+    public String source;
+    public UInt64 start;
+    public UInt64 end;
+    public Optional<TextRange> text;
+    public RetainedBytes bytes;
+}
+
+public fn Outcome<Location, String> binary_location(
+    in own String source, in own RetainedBytes input, in own UInt64 start, in own UInt64 end
+) {
+    if (source == "") { return err("invalid-source-id"); }
+    if (start > end || end > input.Length) { return err("invalid-range"); }
+
+    return ok(new Location() {
+        source = source;
+        start = start;
+        end = end;
+        text = none;
+        bytes = input.Slice(start, end - start);
+    });
+}
+
+public fn Outcome<Position, String> text_position(in own RetainedBytes input, in own UInt64 offset) {
+    UInt64 length = input.Length;
+    if (offset > length) { return err("invalid-range"); }
+
+    mut UInt64 index = 0;
+    mut UInt64 line = 1;
+    mut UInt64 column = 1;
+    mut Optional<Position> found = none;
+    while (index < length) {
+        if (index == offset) {
+            found = new Position() { offset = offset; line = line; column = column; };
+        }
+
+        UInt8 head = input[index];
+        mut UInt64 width = 1;
+        if (head >= 0x80) {
+            if (head >= 0xc2 && head <= 0xdf) { width = 2; }
+            else if (head >= 0xe0 && head <= 0xef) { width = 3; }
+            else if (head >= 0xf0 && head <= 0xf4) { width = 4; }
+            else { return err("invalid-utf8"); }
+        }
+        if (width > length - index) { return err("invalid-utf8"); }
+        for (mut UInt64 part = 1; part < width; part += 1) {
+            UInt8 tail = input[index + part];
+            if (tail < 0x80 || tail > 0xbf) { return err("invalid-utf8"); }
+            // Restrict the first continuation to exclude overlong encodings,
+            // surrogate code points and values beyond U+10FFFF.
+            if (part == 1 &&
+                ((head == 0xe0 && tail < 0xa0) || (head == 0xed && tail > 0x9f) ||
+                 (head == 0xf0 && tail < 0x90) || (head == 0xf4 && tail > 0x8f))) {
+                return err("invalid-utf8");
+            }
+        }
+
+        if (head == 13 && index + 1UL < length && input[index + 1UL] == 10) {
+            if (offset == index + 1UL) { return err("crlf-interior"); }
+            index = index + 2UL;
+            line = line + 1UL;
+            column = 1;
+        } else {
+            index = index + width;
+            if (head == 10) {
+                line = line + 1UL;
+                column = 1;
+            } else {
+                column = column + 1UL;
+            }
+        }
+    }
+
+    if (index == offset) {
+        return ok(new Position() { offset = offset; line = line; column = column; });
+    }
+    if (found.HasValue) { return ok(found.Value); }
+    return err("utf8-boundary");
+}
+
+public fn Outcome<Location, String> text_location(
+    in own String source, in own RetainedBytes input, in own UInt64 start, in own UInt64 end
+) {
+    Location binary = switch (binary_location(move source, clone input, clone start, clone end)) {
+        case ok(location): location;
+        case err(message) { return err(message); }
+    };
+    Position first = switch (text_position(clone input, clone start)) {
+        case ok(position): position;
+        case err(message) { return err(message); }
+    };
+    Position last = switch (text_position(move input, clone end)) {
+        case ok(position): position;
+        case err(message) { return err(message); }
+    };
+    return ok(new Location() {
+        source = binary.source;
+        start = start;
+        end = end;
+        text = new TextRange() { start = first; end = last; };
+        bytes = binary.bytes;
+    });
+}
+
+public fn Location detach_location(in own Location location) {
+    return new Location() {
+        source = location.source;
+        start = location.start;
+        end = location.end;
+        text = location.text;
+        bytes = location.bytes.Detach();
+    };
+}

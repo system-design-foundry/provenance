@@ -1,0 +1,1209 @@
+{
+  "format_version": 1,
+  "interfaces": [
+    {
+      "format_version": 1,
+      "key": {
+        "name": "sdf.provenance",
+        "revision": "0.2.0"
+      },
+      "dependencies": [],
+      "declarations": [
+        {
+          "path": [
+            "Location"
+          ],
+          "declaration": {
+            "Type": {
+              "parameters": 0,
+              "body": {
+                "Record": [
+                  {
+                    "name": "source",
+                    "ty": "String"
+                  },
+                  {
+                    "name": "start",
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    }
+                  },
+                  {
+                    "name": "end",
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    }
+                  },
+                  {
+                    "name": "text",
+                    "ty": {
+                      "Option": {
+                        "Named": {
+                          "library": {
+                            "name": "sdf.provenance",
+                            "revision": "0.2.0"
+                          },
+                          "path": [
+                            "TextRange"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name": "bytes",
+                    "ty": "RetainedBytes"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "Position"
+          ],
+          "declaration": {
+            "Type": {
+              "parameters": 0,
+              "body": {
+                "Record": [
+                  {
+                    "name": "offset",
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    }
+                  },
+                  {
+                    "name": "line",
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    }
+                  },
+                  {
+                    "name": "column",
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "TextRange"
+          ],
+          "declaration": {
+            "Type": {
+              "parameters": 0,
+              "body": {
+                "Record": [
+                  {
+                    "name": "start",
+                    "ty": {
+                      "Named": {
+                        "library": {
+                          "name": "sdf.provenance",
+                          "revision": "0.2.0"
+                        },
+                        "path": [
+                          "Position"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "name": "end",
+                    "ty": {
+                      "Named": {
+                        "library": {
+                          "name": "sdf.provenance",
+                          "revision": "0.2.0"
+                        },
+                        "path": [
+                          "Position"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "Token"
+          ],
+          "declaration": {
+            "Type": {
+              "parameters": 1,
+              "body": {
+                "Record": [
+                  {
+                    "name": "value",
+                    "ty": {
+                      "Parameter": 0
+                    }
+                  },
+                  {
+                    "name": "origins",
+                    "ty": {
+                      "Sequence": {
+                        "Named": {
+                          "library": {
+                            "name": "sdf.provenance",
+                            "revision": "0.2.0"
+                          },
+                          "path": [
+                            "Location"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "binary_location"
+          ],
+          "declaration": {
+            "Function": {
+              "parameters": 0,
+              "signature": {
+                "receiver": null,
+                "parameters": [
+                  {
+                    "ty": "String",
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": "RetainedBytes",
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    },
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    },
+                    "mode": "Value"
+                  }
+                ],
+                "result": {
+                  "Outcome": {
+                    "success": {
+                      "Named": {
+                        "library": {
+                          "name": "sdf.provenance",
+                          "revision": "0.2.0"
+                        },
+                        "path": [
+                          "Location"
+                        ]
+                      }
+                    },
+                    "failure": "String"
+                  }
+                },
+                "effects": {
+                  "may_trap": true,
+                  "native_exceptions": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "derive_token"
+          ],
+          "declaration": {
+            "Function": {
+              "parameters": 2,
+              "signature": {
+                "receiver": null,
+                "parameters": [
+                  {
+                    "ty": {
+                      "Apply": {
+                        "template": {
+                          "library": {
+                            "name": "sdf.provenance",
+                            "revision": "0.2.0"
+                          },
+                          "path": [
+                            "Token"
+                          ]
+                        },
+                        "arguments": [
+                          {
+                            "Parameter": 0
+                          }
+                        ]
+                      }
+                    },
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": {
+                      "Parameter": 1
+                    },
+                    "mode": "Value"
+                  }
+                ],
+                "result": {
+                  "Apply": {
+                    "template": {
+                      "library": {
+                        "name": "sdf.provenance",
+                        "revision": "0.2.0"
+                      },
+                      "path": [
+                        "Token"
+                      ]
+                    },
+                    "arguments": [
+                      {
+                        "Parameter": 1
+                      }
+                    ]
+                  }
+                },
+                "effects": {
+                  "may_trap": false,
+                  "native_exceptions": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "detach_location"
+          ],
+          "declaration": {
+            "Function": {
+              "parameters": 0,
+              "signature": {
+                "receiver": null,
+                "parameters": [
+                  {
+                    "ty": {
+                      "Named": {
+                        "library": {
+                          "name": "sdf.provenance",
+                          "revision": "0.2.0"
+                        },
+                        "path": [
+                          "Location"
+                        ]
+                      }
+                    },
+                    "mode": "Value"
+                  }
+                ],
+                "result": {
+                  "Named": {
+                    "library": {
+                      "name": "sdf.provenance",
+                      "revision": "0.2.0"
+                    },
+                    "path": [
+                      "Location"
+                    ]
+                  }
+                },
+                "effects": {
+                  "may_trap": true,
+                  "native_exceptions": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "make_token"
+          ],
+          "declaration": {
+            "Function": {
+              "parameters": 1,
+              "signature": {
+                "receiver": null,
+                "parameters": [
+                  {
+                    "ty": {
+                      "Parameter": 0
+                    },
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": {
+                      "Sequence": {
+                        "Named": {
+                          "library": {
+                            "name": "sdf.provenance",
+                            "revision": "0.2.0"
+                          },
+                          "path": [
+                            "Location"
+                          ]
+                        }
+                      }
+                    },
+                    "mode": "Value"
+                  }
+                ],
+                "result": {
+                  "Apply": {
+                    "template": {
+                      "library": {
+                        "name": "sdf.provenance",
+                        "revision": "0.2.0"
+                      },
+                      "path": [
+                        "Token"
+                      ]
+                    },
+                    "arguments": [
+                      {
+                        "Parameter": 0
+                      }
+                    ]
+                  }
+                },
+                "effects": {
+                  "may_trap": false,
+                  "native_exceptions": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "text_location"
+          ],
+          "declaration": {
+            "Function": {
+              "parameters": 0,
+              "signature": {
+                "receiver": null,
+                "parameters": [
+                  {
+                    "ty": "String",
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": "RetainedBytes",
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    },
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    },
+                    "mode": "Value"
+                  }
+                ],
+                "result": {
+                  "Outcome": {
+                    "success": {
+                      "Named": {
+                        "library": {
+                          "name": "sdf.provenance",
+                          "revision": "0.2.0"
+                        },
+                        "path": [
+                          "Location"
+                        ]
+                      }
+                    },
+                    "failure": "String"
+                  }
+                },
+                "effects": {
+                  "may_trap": true,
+                  "native_exceptions": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "text_position"
+          ],
+          "declaration": {
+            "Function": {
+              "parameters": 0,
+              "signature": {
+                "receiver": null,
+                "parameters": [
+                  {
+                    "ty": "RetainedBytes",
+                    "mode": "Value"
+                  },
+                  {
+                    "ty": {
+                      "Integer": {
+                        "signed": false,
+                        "width": "W64"
+                      }
+                    },
+                    "mode": "Value"
+                  }
+                ],
+                "result": {
+                  "Outcome": {
+                    "success": {
+                      "Named": {
+                        "library": {
+                          "name": "sdf.provenance",
+                          "revision": "0.2.0"
+                        },
+                        "path": [
+                          "Position"
+                        ]
+                      }
+                    },
+                    "failure": "String"
+                  }
+                },
+                "effects": {
+                  "may_trap": true,
+                  "native_exceptions": []
+                }
+              }
+            }
+          }
+        }
+      ],
+      "aliases": []
+    }
+  ],
+  "functions": [
+    {
+      "export": {
+        "library": {
+          "name": "sdf.provenance",
+          "revision": "0.2.0"
+        },
+        "path": [
+          "derive_token"
+        ]
+      },
+      "definition": {
+        "symbol": {
+          "id": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 21
+          },
+          "label": "derive_token",
+          "origin": {
+            "Synthetic": "provenance: derive_token"
+          }
+        },
+        "type_parameters": [
+          {
+            "id": {
+              "module": {
+                "name": "library:14:sdf.provenance:1:4:core",
+                "revision": "0.2.0"
+              },
+              "index": 58
+            },
+            "label": "A",
+            "origin": {
+              "Synthetic": "provenance: A"
+            }
+          },
+          {
+            "id": {
+              "module": {
+                "name": "library:14:sdf.provenance:1:4:core",
+                "revision": "0.2.0"
+              },
+              "index": 59
+            },
+            "label": "B",
+            "origin": {
+              "Synthetic": "provenance: B"
+            }
+          }
+        ],
+        "signature": {
+          "receiver": null,
+          "parameters": [
+            {
+              "symbol": {
+                "id": {
+                  "module": {
+                    "name": "library:14:sdf.provenance:1:4:core",
+                    "revision": "0.2.0"
+                  },
+                  "index": 60
+                },
+                "label": "previous",
+                "origin": {
+                  "Synthetic": "provenance: previous"
+                }
+              },
+              "ty": {
+                "Apply": {
+                  "template": {
+                    "module": {
+                      "name": "library:14:sdf.provenance:1:4:core",
+                      "revision": "0.2.0"
+                    },
+                    "index": 13
+                  },
+                  "arguments": [
+                    {
+                      "Parameter": {
+                        "module": {
+                          "name": "library:14:sdf.provenance:1:4:core",
+                          "revision": "0.2.0"
+                        },
+                        "index": 58
+                      }
+                    }
+                  ]
+                }
+              },
+              "mode": "Value"
+            },
+            {
+              "symbol": {
+                "id": {
+                  "module": {
+                    "name": "library:14:sdf.provenance:1:4:core",
+                    "revision": "0.2.0"
+                  },
+                  "index": 61
+                },
+                "label": "value",
+                "origin": {
+                  "Synthetic": "provenance: value"
+                }
+              },
+              "ty": {
+                "Parameter": {
+                  "module": {
+                    "name": "library:14:sdf.provenance:1:4:core",
+                    "revision": "0.2.0"
+                  },
+                  "index": 59
+                }
+              },
+              "mode": "Value"
+            }
+          ],
+          "result": {
+            "Apply": {
+              "template": {
+                "module": {
+                  "name": "library:14:sdf.provenance:1:4:core",
+                  "revision": "0.2.0"
+                },
+                "index": 13
+              },
+              "arguments": [
+                {
+                  "Parameter": {
+                    "module": {
+                      "name": "library:14:sdf.provenance:1:4:core",
+                      "revision": "0.2.0"
+                    },
+                    "index": 59
+                  }
+                }
+              ]
+            }
+          },
+          "effects": {
+            "may_trap": false,
+            "native_exceptions": []
+          }
+        },
+        "implementation": {
+          "Body": {
+            "origin": {
+              "Synthetic": "provenance: block"
+            },
+            "statements": [],
+            "value": {
+              "origin": {
+                "Synthetic": "provenance: expression"
+              },
+              "node": {
+                "Record": {
+                  "ty": {
+                    "Apply": {
+                      "template": {
+                        "module": {
+                          "name": "library:14:sdf.provenance:1:4:core",
+                          "revision": "0.2.0"
+                        },
+                        "index": 13
+                      },
+                      "arguments": [
+                        {
+                          "Parameter": {
+                            "module": {
+                              "name": "library:14:sdf.provenance:1:4:core",
+                              "revision": "0.2.0"
+                            },
+                            "index": 59
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "fields": [
+                    [
+                      {
+                        "module": {
+                          "name": "library:14:sdf.provenance:1:4:core",
+                          "revision": "0.2.0"
+                        },
+                        "index": 14
+                      },
+                      {
+                        "origin": {
+                          "Synthetic": "provenance: value"
+                        },
+                        "node": {
+                          "Read": {
+                            "module": {
+                              "name": "library:14:sdf.provenance:1:4:core",
+                              "revision": "0.2.0"
+                            },
+                            "index": 61
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "module": {
+                          "name": "library:14:sdf.provenance:1:4:core",
+                          "revision": "0.2.0"
+                        },
+                        "index": 15
+                      },
+                      {
+                        "origin": {
+                          "Synthetic": "provenance: expression"
+                        },
+                        "node": {
+                          "Field": {
+                            "value": {
+                              "origin": {
+                                "Synthetic": "provenance: previous"
+                              },
+                              "node": {
+                                "Read": {
+                                  "module": {
+                                    "name": "library:14:sdf.provenance:1:4:core",
+                                    "revision": "0.2.0"
+                                  },
+                                  "index": 60
+                                }
+                              }
+                            },
+                            "field": {
+                              "module": {
+                                "name": "library:14:sdf.provenance:1:4:core",
+                                "revision": "0.2.0"
+                              },
+                              "index": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "references": [
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 13
+          },
+          "public": {
+            "Declaration": {
+              "library": {
+                "name": "sdf.provenance",
+                "revision": "0.2.0"
+              },
+              "path": [
+                "Token"
+              ]
+            }
+          }
+        },
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 14
+          },
+          "public": {
+            "Member": {
+              "owner": {
+                "library": {
+                  "name": "sdf.provenance",
+                  "revision": "0.2.0"
+                },
+                "path": [
+                  "Token"
+                ]
+              },
+              "name": "value"
+            }
+          }
+        },
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 15
+          },
+          "public": {
+            "Member": {
+              "owner": {
+                "library": {
+                  "name": "sdf.provenance",
+                  "revision": "0.2.0"
+                },
+                "path": [
+                  "Token"
+                ]
+              },
+              "name": "origins"
+            }
+          }
+        },
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 21
+          },
+          "public": {
+            "Declaration": {
+              "library": {
+                "name": "sdf.provenance",
+                "revision": "0.2.0"
+              },
+              "path": [
+                "derive_token"
+              ]
+            }
+          }
+        }
+      ],
+      "obligations": [
+        "ConcreteValueControlAndEffects",
+        "ConcreteOwnershipAndLoans",
+        "TargetCapabilities"
+      ]
+    },
+    {
+      "export": {
+        "library": {
+          "name": "sdf.provenance",
+          "revision": "0.2.0"
+        },
+        "path": [
+          "make_token"
+        ]
+      },
+      "definition": {
+        "symbol": {
+          "id": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 20
+          },
+          "label": "make_token",
+          "origin": {
+            "Synthetic": "provenance: make_token"
+          }
+        },
+        "type_parameters": [
+          {
+            "id": {
+              "module": {
+                "name": "library:14:sdf.provenance:1:4:core",
+                "revision": "0.2.0"
+              },
+              "index": 55
+            },
+            "label": "T",
+            "origin": {
+              "Synthetic": "provenance: T"
+            }
+          }
+        ],
+        "signature": {
+          "receiver": null,
+          "parameters": [
+            {
+              "symbol": {
+                "id": {
+                  "module": {
+                    "name": "library:14:sdf.provenance:1:4:core",
+                    "revision": "0.2.0"
+                  },
+                  "index": 56
+                },
+                "label": "value",
+                "origin": {
+                  "Synthetic": "provenance: value"
+                }
+              },
+              "ty": {
+                "Parameter": {
+                  "module": {
+                    "name": "library:14:sdf.provenance:1:4:core",
+                    "revision": "0.2.0"
+                  },
+                  "index": 55
+                }
+              },
+              "mode": "Value"
+            },
+            {
+              "symbol": {
+                "id": {
+                  "module": {
+                    "name": "library:14:sdf.provenance:1:4:core",
+                    "revision": "0.2.0"
+                  },
+                  "index": 57
+                },
+                "label": "origins",
+                "origin": {
+                  "Synthetic": "provenance: origins"
+                }
+              },
+              "ty": {
+                "Sequence": {
+                  "Named": {
+                    "module": {
+                      "name": "library:14:sdf.provenance:1:4:core",
+                      "revision": "0.2.0"
+                    },
+                    "index": 7
+                  }
+                }
+              },
+              "mode": "Value"
+            }
+          ],
+          "result": {
+            "Apply": {
+              "template": {
+                "module": {
+                  "name": "library:14:sdf.provenance:1:4:core",
+                  "revision": "0.2.0"
+                },
+                "index": 13
+              },
+              "arguments": [
+                {
+                  "Parameter": {
+                    "module": {
+                      "name": "library:14:sdf.provenance:1:4:core",
+                      "revision": "0.2.0"
+                    },
+                    "index": 55
+                  }
+                }
+              ]
+            }
+          },
+          "effects": {
+            "may_trap": false,
+            "native_exceptions": []
+          }
+        },
+        "implementation": {
+          "Body": {
+            "origin": {
+              "Synthetic": "provenance: block"
+            },
+            "statements": [],
+            "value": {
+              "origin": {
+                "Synthetic": "provenance: expression"
+              },
+              "node": {
+                "Record": {
+                  "ty": {
+                    "Apply": {
+                      "template": {
+                        "module": {
+                          "name": "library:14:sdf.provenance:1:4:core",
+                          "revision": "0.2.0"
+                        },
+                        "index": 13
+                      },
+                      "arguments": [
+                        {
+                          "Parameter": {
+                            "module": {
+                              "name": "library:14:sdf.provenance:1:4:core",
+                              "revision": "0.2.0"
+                            },
+                            "index": 55
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "fields": [
+                    [
+                      {
+                        "module": {
+                          "name": "library:14:sdf.provenance:1:4:core",
+                          "revision": "0.2.0"
+                        },
+                        "index": 14
+                      },
+                      {
+                        "origin": {
+                          "Synthetic": "provenance: value"
+                        },
+                        "node": {
+                          "Read": {
+                            "module": {
+                              "name": "library:14:sdf.provenance:1:4:core",
+                              "revision": "0.2.0"
+                            },
+                            "index": 56
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "module": {
+                          "name": "library:14:sdf.provenance:1:4:core",
+                          "revision": "0.2.0"
+                        },
+                        "index": 15
+                      },
+                      {
+                        "origin": {
+                          "Synthetic": "provenance: origins"
+                        },
+                        "node": {
+                          "Read": {
+                            "module": {
+                              "name": "library:14:sdf.provenance:1:4:core",
+                              "revision": "0.2.0"
+                            },
+                            "index": 57
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "references": [
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 7
+          },
+          "public": {
+            "Declaration": {
+              "library": {
+                "name": "sdf.provenance",
+                "revision": "0.2.0"
+              },
+              "path": [
+                "Location"
+              ]
+            }
+          }
+        },
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 13
+          },
+          "public": {
+            "Declaration": {
+              "library": {
+                "name": "sdf.provenance",
+                "revision": "0.2.0"
+              },
+              "path": [
+                "Token"
+              ]
+            }
+          }
+        },
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 14
+          },
+          "public": {
+            "Member": {
+              "owner": {
+                "library": {
+                  "name": "sdf.provenance",
+                  "revision": "0.2.0"
+                },
+                "path": [
+                  "Token"
+                ]
+              },
+              "name": "value"
+            }
+          }
+        },
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 15
+          },
+          "public": {
+            "Member": {
+              "owner": {
+                "library": {
+                  "name": "sdf.provenance",
+                  "revision": "0.2.0"
+                },
+                "path": [
+                  "Token"
+                ]
+              },
+              "name": "origins"
+            }
+          }
+        },
+        {
+          "symbol": {
+            "module": {
+              "name": "library:14:sdf.provenance:1:4:core",
+              "revision": "0.2.0"
+            },
+            "index": 20
+          },
+          "public": {
+            "Declaration": {
+              "library": {
+                "name": "sdf.provenance",
+                "revision": "0.2.0"
+              },
+              "path": [
+                "make_token"
+              ]
+            }
+          }
+        }
+      ],
+      "obligations": [
+        "ConcreteValueControlAndEffects",
+        "ConcreteOwnershipAndLoans",
+        "TargetCapabilities"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "library": {
+        "name": "sdf.provenance",
+        "revision": "0.2.0"
+      },
+      "path": [
+        "Token"
+      ]
+    }
+  ]
+}

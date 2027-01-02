@@ -1,0 +1,15 @@
+// Open token templates are admitted separately from the closed Rust package.
+public record Token<T> behavior structural {
+    public T value;
+    public Sequence<Location> origins;
+}
+
+public fn Token<T> make_token<T>(in own T value, in own Sequence<Location> origins) where T:copyable {
+    return new Token<T>() { value = move value; origins = move origins; };
+}
+
+public fn Token<B> derive_token<A, B>(in own Token<A> previous, in own B value)
+    where A:copyable where B:copyable
+{
+    return new Token<B>() { value = move value; origins = clone previous.origins; };
+}

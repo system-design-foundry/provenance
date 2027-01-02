@@ -1,0 +1,22 @@
+[package]
+name = "sdf-provenance"
+version = "0.1.0"
+edition = "2021"
+description = "Source byte locations and token origins, expressed through SDF Builder"
+publish = false
+
+[dependencies]
+chirp = { version = "=0.1.0", path = ".toolchains/builder-api", features = ["linking"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"
+
+[features]
+default = []
+output = ["chirp/output"]
+
+[dev-dependencies]
+chirp = { version = "=0.1.0", path = ".toolchains/builder-api", features = ["output"] }

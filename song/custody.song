@@ -1,0 +1,158 @@
+// Entries form a causal ledger. Every parent must precede its child.
+public record ElementRef behavior structural {
+    public String artifact;
+    public String revision;
+    public String element;
+}
+
+public record Relation behavior structural {
+    public String role;
+    public ElementRef @parent;
+}
+
+public record Entry behavior structural {
+    public ElementRef element;
+    public String kind;
+    public Sequence<Location> locations;
+    public Sequence<Relation> relations;
+}
+
+private fn Bool invalid_identity(ElementRef reference) {
+    return reference.artifact == "" || reference.revision == "" || reference.element == "";
+}
+
+private fn Bool same_identity(ElementRef left, ElementRef right) {
+    return left.artifact == right.artifact && left.revision == right.revision &&
+           left.element == right.element;
+}
+
+public fn Outcome<ElementRef, String> make_element_ref(
+    in own String artifact, in own String revision, in own String element
+) {
+    if (artifact == "" || revision == "" || element == "") { return err("invalid-identity"); }
+    return ok(new ElementRef() { artifact = artifact; revision = revision; element = element; });
+}
+
+public fn Outcome<Relation, String> make_relation(in own String role, in own ElementRef @parent) {
+    if (role == "" || @parent.artifact == "" || @parent.revision == "" || @parent.element == "") {
+        return err("invalid-identity");
+    }
+    return ok(new Relation() { role = role; @parent = @parent; });
+}
+
+public fn Outcome<Entry, String> make_entry(
+    in own ElementRef element, in own String kind,
+    in own Sequence<Location> locations, in own Sequence<Relation> relations
+) {
+    if (element.artifact == "" || element.revision == "" || element.element == "" || kind == "") {
+        return err("invalid-identity");
+    }
+    return ok(new Entry() { element = element; kind = kind; locations = locations; relations = relations; });
+}
+
+private fn Optional<UInt64> find_index(Sequence<Entry> entries, ElementRef wanted, UInt64 end) {
+    if (end > entries.Length) { return none; }
+    for (mut UInt64 index = 0; index < end; index += 1) {
+        ElementRef candidate = clone entries[index].element;
+        if (same_identity(candidate, wanted)) { return index; }
+    }
+    return none;
+}
+
+private fn Bool contains_role(Sequence<String> roles, String wanted) {
+    for String role in roles {
+        if (role == wanted) { return true; }
+    }
+    return false;
+}
+
+public fn Outcome<Bool, String> validate(
+    in own Sequence<Entry> entries, in own UInt64 max_entries, in own UInt64 max_links
+) {
+    if (entries.Length > max_entries) { return err("entry-limit"); }
+    mut UInt64 links = 0;
+    for (mut UInt64 index = 0; index < entries.Length; index += 1) {
+        Entry current = clone entries[index];
+        if (invalid_identity(current.element) || current.kind == "") {
+            return err("invalid-identity");
+        }
+        if (find_index(entries, current.element, index).HasValue) {
+            return err("duplicate-element");
+        }
+        if (current.relations.Length > max_links - links) { return err("link-limit"); }
+        links = links + current.relations.Length;
+        for Relation link in current.relations {
+            if (link.role == "") { return err("invalid-role"); }
+            if (!find_index(entries, link.@parent, index).HasValue) {
+                return err("parent-not-earlier");
+            }
+        }
+    }
+    return ok(true);
+}
+
+private fn Sequence<ElementRef> join_refs(Sequence<ElementRef> left, Sequence<ElementRef> right) {
+    return sequence<ElementRef>(left.Length + right.Length, index) {
+        <- index < left.Length ? clone left[index] : clone right[index - left.Length];
+    };
+}
+
+private fn Sequence<Location> join_locations(Sequence<Location> left, Sequence<Location> right) {
+    return sequence<Location>(left.Length + right.Length, index) {
+        <- index < left.Length ? clone left[index] : clone right[index - left.Length];
+    };
+}
+
+public fn Outcome<Sequence<Location>, String> trace_origins(
+    in own Sequence<Entry> entries, in own ElementRef wanted, in own Sequence<String> roles,
+    in own UInt64 max_steps, in own UInt64 max_origins
+) {
+    UInt64 entry_count = entries.Length;
+    UInt64 link_limit = 18446744073709551615UL;
+    switch (validate(clone entries, clone entry_count, move link_limit)) {
+        case err(message) { return err(message); }
+    }
+
+    mut Sequence<ElementRef> pending = [clone wanted];
+    mut Sequence<Location> origins = [];
+    mut UInt64 steps = 0;
+    while (pending.Length > 0) {
+        if (steps >= max_steps) { return err("trace-limit"); }
+        steps = steps + 1UL;
+        ElementRef next = clone pending[0];
+        Optional<UInt64> found = find_index(entries, next, entry_count);
+        if (!found.HasValue) { return err("unknown-element"); }
+        Entry current = clone entries[found.Value];
+        if (current.locations.Length > max_origins - origins.Length) { return err("origin-limit"); }
+        origins = join_locations(origins, current.locations);
+
+        mut Sequence<ElementRef> parents = [];
+        for Relation link in current.relations {
+            if (contains_role(roles, link.role)) {
+                parents = join_refs(parents, [link.@parent]);
+            }
+        }
+        // Prepend in authored order. Repeated relations contribute repeated origins.
+        Sequence<ElementRef> tail = sequence<ElementRef>(pending.Length - 1UL, index) {
+            <- pending[index + 1UL];
+        };
+        pending = join_refs(parents, tail);
+    }
+    return ok(origins);
+}
+
+public fn Outcome<Sequence<Location>, String> trace_authored(
+    in own Sequence<Entry> entries, in own ElementRef wanted,
+    in own UInt64 max_steps, in own UInt64 max_origins
+) {
+    Sequence<String> roles = ["emitted_from", "derived_from"];
+    return trace_origins(move entries, move wanted, move roles, move max_steps, move max_origins);
+}
+
+public fn Outcome<Sequence<Location>, String> trace_construction(
+    in own Sequence<Entry> entries, in own ElementRef wanted,
+    in own UInt64 max_steps, in own UInt64 max_origins
+) {
+    Sequence<String> roles = ["emitted_from", "constructed_at", "transformed_by"];
+    return trace_origins(move entries, move wanted, move roles, move max_steps, move max_origins);
+}

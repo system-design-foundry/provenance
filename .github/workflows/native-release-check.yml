@@ -1,0 +1,81 @@
+name: Verify native library release
+
+on:
+  workflow_dispatch:
+    inputs:
+      provenance_commit:
+        description: Full commit SHA of the Provenance release snapshot
+        required: true
+      core_diag_commit:
+        description: Full commit SHA of the Core Diag release snapshot
+        required: true
+      producer:
+        description: Package producer
+        type: choice
+        options: [builder, song]
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  package-and-install:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Clone exact native release snapshots anonymously
+        env:
+          PROVENANCE_COMMIT: ${{ inputs.provenance_commit }}
+          CORE_DIAG_COMMIT: ${{ inputs.core_diag_commit }}
+          PRODUCER: ${{ inputs.producer }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/native-candidate"
+          mkdir -p "$root"
+          clone_source() {
+            local project="$1" commit="$2" checkout="$RUNNER_TEMP/$1"
+            [[ "$commit" =~ ^[a-f0-9]{40}$ ]]
+            git init -q "$checkout"
+            git -C "$checkout" fetch --depth=1 "https://github.com/system-design-foundry/$project.git" "$commit"
+            git -C "$checkout" checkout --detach -q FETCH_HEAD
+            test "$(git -C "$checkout" rev-parse HEAD)" = "$commit"
+          }
+          clone_source provenance "$PROVENANCE_COMMIT"
+          clone_source core-diag "$CORE_DIAG_COMMIT"
+          cp "$RUNNER_TEMP/provenance/dist/$PRODUCER-release.json" "$root/release.json"
+          for target in rust csharp go typescript; do
+            p="$root/provenance/dist/$target"
+            d="$root/core-diag/dist/$target"
+            mkdir -p "$p" "$d"
+            cp -R "$RUNNER_TEMP/provenance/dist/$target/$PRODUCER" "$RUNNER_TEMP/provenance/dist/$target/$PRODUCER-runtime" "$p/"
+            cp -R "$RUNNER_TEMP/core-diag/dist/$target/$PRODUCER" "$d/"
+          done
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install pinned Rust and TypeScript compilers
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          npm install --prefix "$RUNNER_TEMP/native-ts" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+      - name: Build and install the four packages from isolated local feeds
+        env:
+          RUSTUP_TOOLCHAIN: '1.95.0'
+        run: |
+          python3 scripts/release/verify_native_libraries.py "$RUNNER_TEMP/native-candidate" \
+            --tsc "$RUNNER_TEMP/native-ts/node_modules/typescript/bin/tsc" \
+            --artifacts "$RUNNER_TEMP/native-packages"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-native-packages
+          path: ${{ runner.temp }}/native-packages
+          if-no-files-found: error

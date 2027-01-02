@@ -1,0 +1,92 @@
+{
+  "format": "sdf.provenance.generated@1",
+  "generated": true,
+  "producer_revision": "b7691594ec5704e16731cc66dc0e5c37c2968180",
+  "builder_revision": "7069cc32b3bbd246d4cae5e34eb5df4ce04a6279",
+  "inputs": {
+    "Cargo.toml": "4e9c57cfc8e5598b614c43d78f4362fa17196267697ddab11bc969878894ab51",
+    "Cargo.lock": "a0d75c84daefd35579f74f68a336191dc4e219cdb5c95bf01d2a16fd07619f7d",
+    "dependencies/builder.json": "97de4614daa918945e6fc0d7fea23cdc1b5a471149b6f9b9136eb8d29c000fe4",
+    "examples/generate.rs": "96d97ca094517f21f892e54d65766421c23d16da8340e4d7067bccb8ef116553",
+    "scripts/generate.py": "fc4681ae2bc5a517ab3d254341d6ac10651acd2074ec09c7bea7861c6aee643f",
+    "scripts/check-builder.py": "da1c4e889fb42b347b108eeadcd91f941f6b1b0d63eb5beb081b8be0eb160c13",
+    "scripts/builder_dependency.py": "c7cf01f4f9adf98f992ec336f2527984f73e81f4d289fb5a830c01892b16c4a0",
+    "scripts/acquire-builder.py": "55842e7086376c11ab1a193d520320b5105fc5e4a13b19a31a554ea32074fe18",
+    "src/lib.rs": "6f792b5e3e0827bbce03825a5a07800330c4aafccbcb45d631c4f5942c6175e9",
+    "src/recipe/custody.rs": "ad3d04fc8062ccc3d87c46ede2217afcde01ed6d1e34b8eb44208c6f805507bb",
+    "src/recipe.rs": "7c93c768a9ffd99bc5c41b2761f43685d56d8d9d9dcff484e62dfeb6df504bf0"
+  },
+  "outputs": {
+    "csharp/provenance/GENERATED.sdf.json": "bdfdb3d942c7cf6fbc8e6162e996b8ac380ffd7f7375283756ab09c8cace48ac",
+    "csharp/provenance/Library.cs": "e03eb5dec78321905c8f8f86dc8931186ebe28b3e3a6491a1714c6502af83f6b",
+    "csharp/provenance/artifact.sdf-language.json": "13688427d16ff341e738e9d6addba4af541cf2743b6768f1d1e60c4fc2a603f5",
+    "csharp/provenance/artifact.sdf-native.json": "b40b531f761655e623f07cc67ca1ec32acefe1b68f40d781c133b8457e3cd100",
+    "csharp/provenance/provenance.csproj": "b1f088daa4d333681aab50af4e98f0087e9b558d3885b139de4afc9348728c6a",
+    "csharp/provenance/source-map.sdf.json": "5b133512d2d62dd1c677c5dd20015236c53ff408b274406d0b0fb857a9aac9f0",
+    "csharp/provenance_runtime/Library.cs": "59943bcd5d3edda18f83afb3e8f94600de52af9f13b12856a40a6dc2b7e70b6e",
+    "csharp/provenance_runtime/provenance_runtime.csproj": "fdde38bada8b3301da57176ff9be49accb0b52bb38423472681ed1e7f2f054a6",
+    "go/provenance/GENERATED.sdf.json": "3308be214741612901d807d39069d20fc3697f0fb99c645dd598b745cf4c0a64",
+    "go/provenance/artifact.sdf-language.json": "9c3c0857c57656d849967978bd7b24066af82f231d845f0bf9861a2b36be1f09",
+    "go/provenance/artifact.sdf-native.json": "31655fea76f837d4f2ee49d2d4c33859c2eeee1720077c33dc6da27e340f2e1a",
+    "go/provenance/go.mod": "88c91bc84b9dd562107e1f6e5ce94a046260c1e4c27e4b22f5180bb97c3b11c7",
+    "go/provenance/library.go": "0a3afeadb1dfc68c6a53775b94106be5d205fc240f0fecc8558cad7305305bf4",
+    "go/provenance/source-map.sdf.json": "c89c33cd9306da65d2af96aa5364a9d3dfda309ff9a83e55fc13b7d9da0bb661",
+    "go/provenance_runtime/go.mod": "0db1a069724cab4629c28515fdaf12effdfebcac2281dce23c0894e1f2884bcc",
+    "go/provenance_runtime/library.go": "405241e236c3bee803332da184687063c2c6ee812d4c3f120ad582b29d07c20f",
+    "rust/provenance/Cargo.toml": "2a537f4178ca54642040abcc6751c9e195b062388a9fb13568d451fa971c6e01",
+    "rust/provenance/GENERATED.sdf.json": "77a7e6ff5c671b5f3f333b0e47bd2f8f71d3d76613c21fed09cba7eebd37fbf9",
+    "rust/provenance/artifact.sdf-language.json": "16b8f10384ba68ce2f68c4d4f270b86fd8f4783a50eb342cdc1aab802c1abfff",
+    "rust/provenance/artifact.sdf-native.json": "6e2343effa23a1f720c4cf467062946bca81a9ff606fbb680d1d4223a106be9c",
+    "rust/provenance/source-map.sdf.json": "ba4caa062d042272eccc6a5f0e0138d80821aed9a1d018c8fd33c628c2e938b8",
+    "rust/provenance/src/lib.rs": "100c6033070ad2169250b8b7e631103561daf4832b8b47429fc977be37405f48",
+    "rust/provenance_runtime/Cargo.toml": "714ea60f7d2f9ea083081b169fefa9572e87da7c0509010cc9454d6b7da71f35",
+    "rust/provenance_runtime/src/lib.rs": "32bcdbdb71a46e018369b73fbaac8f388c67e4ceb68dccf8c48c9deb68d5e96e",
+    "templates.sdf.json": "bbf9a463619cb9193f8ae5075b19691a5f3ef8d269c6c497ec0e9d72a16bbd8c",
+    "typescript/provenance/GENERATED.sdf.json": "8d56f9cdc04605f078548ad6d196e7ba0fc901a7ee90b8fb6dd1b0c99058031c",
+    "typescript/provenance/artifact.sdf-language.json": "6f0553144664e7b59f87721353bd3646c50a641bfbce0687ed74056c48e9f147",
+    "typescript/provenance/artifact.sdf-native.json": "b707c32593666131714fc87383a8d9f991784d4415846e3b96a12f82067df695",
+    "typescript/provenance/index.ts": "d140e35c5b9e9ab7ea524b10eeeb963e026c159804514edce25d9348f741e47e",
+    "typescript/provenance/package.json": "0edf03f3394e7f9cbdda840d4da4e119a7ad786a0f23271172b242743d654ab4",
+    "typescript/provenance/source-map.sdf.json": "0f3e489621c2a38dc5cecb6a7757cd3e844fcd922a9cfd10e773f1c57dffb80f",
+    "typescript/provenance/tsconfig.json": "167fd3702e104d5349f72abe070b2d9d86933ed531da65191ab47df462f18410",
+    "typescript/provenance_runtime/index.ts": "26c078acf5dc0faddc769d44d45407a80e8aa7360b394c83efb58928904dd4f4",
+    "typescript/provenance_runtime/package.json": "d919f43405e4b6e2d55ece2f6d535d023ca67cf66d77055adee1e63f624b16a6",
+    "typescript/provenance_runtime/tsconfig.json": "167fd3702e104d5349f72abe070b2d9d86933ed531da65191ab47df462f18410"
+  },
+  "libraries": [
+    "sdf.provenance@0.2.0",
+    "sdf.provenance.custody@b7691594ec5704e16731cc66dc0e5c37c2968180"
+  ],
+  "source_maps": true,
+  "backend_options": {},
+  "regenerate": "python3 scripts/generate.py",
+  "bootstrap_dependency": {
+    "format": "sdf.bootstrap-artifact@1",
+    "repository": "system-design-foundry/bootstrap-artifacts",
+    "release": "provenance-seed-a0cbaddd04da",
+    "kind": "generated-native-source-seed",
+    "package": "provenance-seed-a0cbaddd04da.zip",
+    "artifact_revision": "a0cbaddd04da124579d12176e63c474f8ebda933",
+    "producer_revision": "94d223e107d8aa838ab42d23f9b191e2f6e33c67",
+    "builder_revision": "57036eba282b632ae7c1145be6f1ccb5c6bc4131",
+    "previous_artifact": null,
+    "generated_manifest_sha256": "198b0fbe4f2976b56a9c213118c6c539d25f06776ef36fac09c26e8d5b889709",
+    "assets": {
+      "provenance-seed-a0cbaddd04da.zip": {
+        "sha256": "03428e94b5b99147c80341df58acd07c6e32b08218c587a3663ba81666f77469",
+        "bytes": 106581
+      },
+      "provenance-a0cbaddd04da.bundle": {
+        "sha256": "8d026a672355aaa6c498aa9e909a617fdaa42aac119d13a0a258fbbcaddd3521",
+        "bytes": 159225
+      },
+      "builder-api-57036eba282b.bundle": {
+        "sha256": "af97eb528c8e663ec71b8adfcfe1ecfefba2d197e855d778cd3c134a904ebe91",
+        "bytes": 3637437
+      }
+    },
+    "bootstrap": "First seed built with historical Builder; no predecessor Provenance runtime claimed.",
+    "consumption": "Acquire and compile retained native packages. Do not build sdf-provenance's recipe crate."
+  },
+  "bootstrap": "Builder consumes the previously published native Provenance seed; this recipe is not a build dependency of its own Builder."
+}

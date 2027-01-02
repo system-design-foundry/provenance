@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@sdf/provenance-runtime": "0.1.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
+  "name": "@sdf/provenance",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "directory": "dist/typescript/builder",
+    "type": "git",
+    "url": "git+https://github.com/system-design-foundry/provenance.git"
+  },
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}
